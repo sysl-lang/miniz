@@ -102,7 +102,7 @@ private every_split_gives(wrapper: Wrapper, src: []const u8, want: []const u8)
     for step in 1..src.len
         val out = decode(wrapper, src, step).unwrap()
 
-        if out.view() != want then print("differs in chunks of", step)
+        if out.view() != want then println("differs in chunks of", step)
 
         assert(out.view() == want)
 end every_split_gives
