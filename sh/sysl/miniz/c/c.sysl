@@ -71,7 +71,7 @@ opaque struct Decompressor
 // buffer-to-buffer form, where the caller owns both sides.
 extern "tdefl_init" tdefl_init(d: *Compressor, put: *u8, user: *u8, flags: int) -> int
 
-extern "tdefl_compress" tdefl_compress(d: *Compressor, in_buf: *u8, in_size: *usize,
+extern "tdefl_compress" tdefl_compress(d: *Compressor, in_buf: *const u8, in_size: *usize,
                                        out_buf: *u8, out_size: *usize, flush: int) -> int
 
 // The worst case a compressed block can occupy, which is what makes a caller-sized output buffer
@@ -84,15 +84,15 @@ extern "mz_compressBound" compress_bound(source_len: ulong) -> ulong
 // C-only shapes. `tinfl_decompress` beside it is an ordinary function.
 extern "sysl_miniz_tinfl_init" tinfl_init(r: *Decompressor)
 
-extern "tinfl_decompress" tinfl_decompress(r: *Decompressor, in_next: *u8, in_size: *usize,
+extern "tinfl_decompress" tinfl_decompress(r: *Decompressor, in_next: *const u8, in_size: *usize,
                                            out_start: *u8, out_next: *u8, out_size: *usize,
                                            flags: uint) -> int
 
 extern "sysl_miniz_tinfl_get_adler32" tinfl_get_adler32(r: *Decompressor) -> uint
 
 // ## The checksums, which are useful on their own
-extern "mz_crc32" crc32(crc: ulong, buf: *u8, len: usize) -> ulong
-extern "mz_adler32" adler32(adler: ulong, buf: *u8, len: usize) -> ulong
+extern "mz_crc32" crc32(crc: ulong, buf: *const u8, len: usize) -> ulong
+extern "mz_adler32" adler32(adler: ulong, buf: *const u8, len: usize) -> ulong
 
 // ## Alignment, which is no longer here
 //
