@@ -17,10 +17,10 @@ package {
   name    = "miniz"
   version = "0.3.5"
 
-  // **The floor is the compiler `Decoder` was written and tested against.** It was 0.0.81 before
-  // that, for `sysl.slices.align_up`, and 0.0.65 before that, for the `defines` block below. It is a
-  // key so that an older compiler is refused rather than failing on a name it has never heard of.
-  sysl = "0.21.0"
+  // **The floor is 0.21.2, the first compiler whose `sysl.slices.is_aligned` takes the `*const T`
+  // that `as_ptr` answers** (the tests check alignment of a pointer to read-only bytes). It is a key so
+  // that an older compiler is refused rather than failing on an overload it has never heard of.
+  sysl = "0.21.2"
 }
 
 // **There is deliberately no `requires` block, though `requires {}` would be exact.**
